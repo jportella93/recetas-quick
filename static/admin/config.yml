@@ -1,12 +1,8 @@
 backend:
-  name: git-gateway
-  branch: master
-  commit_messages:
-    create: 'Create {{collection}} “{{slug}}”'
-    update: 'Update {{collection}} “{{slug}}”'
-    delete: 'Delete {{collection}} “{{slug}}”'
-    uploadMedia: '[skip ci] Upload “{{path}}”'
-    deleteMedia: '[skip ci] Delete “{{path}}”'
+  # Portfolio/demo-friendly backend:
+  # - Works on any static host (Cloudflare Pages, etc.)
+  # - Edits are NOT persisted back to git (it's a sandbox)
+  name: test-repo
 
 media_folder: static/img
 public_folder: /img

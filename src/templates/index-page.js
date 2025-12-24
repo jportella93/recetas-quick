@@ -10,13 +10,19 @@ export const IndexPageTemplate = ({
   title,
   subheading,
   mainpitch,
-}) => (
+}) => {
+  const imageSrc =
+    (typeof image === 'string' && image) ||
+    (image && typeof image === 'object' && typeof image.toString === 'function'
+      ? image.toString()
+      : null)
+
+  return (
     <div>
       <div
         className="full-width-image margin-top-0"
         style={{
-          backgroundImage: `url(${!!image.childImageSharp ? image.childImageSharp.fluid.src : image
-            })`,
+          backgroundImage: imageSrc ? `url(${imageSrc})` : undefined,
           backgroundPosition: `top left`,
           backgroundAttachment: `fixed`,
         }}
@@ -95,6 +101,7 @@ export const IndexPageTemplate = ({
       </section>
     </div>
   )
+}
 
 IndexPageTemplate.propTypes = {
   image: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
@@ -141,13 +148,7 @@ export const pageQuery = graphql`
     markdownRemark(frontmatter: { templateKey: { eq: "index-page" } }) {
       frontmatter {
         title
-        image {
-          childImageSharp {
-            fluid(maxWidth: 2048, quality: 100) {
-              ...GatsbyImageSharpFluid
-            }
-          }
-        }
+        image
         heading
         subheading
         mainpitch {
@@ -157,13 +158,7 @@ export const pageQuery = graphql`
         description
         intro {
           blurbs {
-            image {
-              childImageSharp {
-                fluid(maxWidth: 240, quality: 64) {
-                  ...GatsbyImageSharpFluid
-                }
-              }
-            }
+            image
             text
           }
           heading
