@@ -17,14 +17,27 @@ export const ProductPageTemplate = ({
   testimonials,
   fullImage,
   pricing,
-}) => (
-  <div className="content">
+}) => {
+  const heroImageSrc =
+    (typeof image === 'string' && image) ||
+    (image && typeof image === 'object' && typeof image.toString === 'function'
+      ? image.toString()
+      : null)
+
+  const fullImageSrc =
+    (typeof fullImage === 'string' && fullImage) ||
+    (fullImage &&
+    typeof fullImage === 'object' &&
+    typeof fullImage.toString === 'function'
+      ? fullImage.toString()
+      : null)
+
+  return (
+    <div className="content">
     <div
       className="full-width-image-container margin-top-0"
       style={{
-        backgroundImage: `url(${
-          !!image.childImageSharp ? image.childImageSharp.fluid.src : image
-        })`,
+        backgroundImage: heroImageSrc ? `url(${heroImageSrc})` : undefined,
       }}
     >
       <h2
@@ -84,11 +97,7 @@ export const ProductPageTemplate = ({
               <div
                 className="full-width-image-container"
                 style={{
-                  backgroundImage: `url(${
-                    fullImage.childImageSharp
-                      ? fullImage.childImageSharp.fluid.src
-                      : fullImage
-                  })`,
+                  backgroundImage: fullImageSrc ? `url(${fullImageSrc})` : undefined,
                 }}
               />
               <h2 className="has-text-weight-semibold is-size-2">
@@ -103,6 +112,7 @@ export const ProductPageTemplate = ({
     </section>
   </div>
 )
+}
 
 ProductPageTemplate.propTypes = {
   image: PropTypes.oneOfType([PropTypes.object, PropTypes.string]),
@@ -163,24 +173,12 @@ export const productPageQuery = graphql`
     markdownRemark(id: { eq: $id }) {
       frontmatter {
         title
-        image {
-          childImageSharp {
-            fluid(maxWidth: 2048, quality: 100) {
-              ...GatsbyImageSharpFluid
-            }
-          }
-        }
+        image
         heading
         description
         intro {
           blurbs {
-            image {
-              childImageSharp {
-                fluid(maxWidth: 240, quality: 64) {
-                  ...GatsbyImageSharpFluid
-                }
-              }
-            }
+            image
             text
           }
           heading
@@ -191,46 +189,22 @@ export const productPageQuery = graphql`
           description
           image1 {
             alt
-            image {
-              childImageSharp {
-                fluid(maxWidth: 526, quality: 92) {
-                  ...GatsbyImageSharpFluid
-                }
-              }
-            }
+            image
           }
           image2 {
             alt
-            image {
-              childImageSharp {
-                fluid(maxWidth: 526, quality: 92) {
-                  ...GatsbyImageSharpFluid
-                }
-              }
-            }
+            image
           }
           image3 {
             alt
-            image {
-              childImageSharp {
-                fluid(maxWidth: 1075, quality: 72) {
-                  ...GatsbyImageSharpFluid
-                }
-              }
-            }
+            image
           }
         }
         testimonials {
           author
           quote
         }
-        full_image {
-          childImageSharp {
-            fluid(maxWidth: 2048, quality: 100) {
-              ...GatsbyImageSharpFluid
-            }
-          }
-        }
+        full_image
         pricing {
           heading
           description

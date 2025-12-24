@@ -1,25 +1,28 @@
 import React from 'react'
 import PropTypes from 'prop-types'
-import Img from 'gatsby-image'
 
 const PreviewCompatibleImage = ({ imageInfo }) => {
   const imageStyle = { borderRadius: '5px' }
   const { alt = '', childImageSharp, image } = imageInfo
 
-  if (!!image && !!image.childImageSharp) {
-    return (
-      <Img style={imageStyle} fluid={image.childImageSharp.fluid} alt={alt} />
-    )
-  }
+  // Gatsby v2 starters often provided `childImageSharp`/`fluid` here.
+  // For portfolio/demo deployments we fall back to plain <img> to avoid
+  // tight coupling to specific image plugins/pipelines.
+  const fallbackImage =
+    image && typeof image === 'object' && typeof image.toString === 'function'
+      ? image.toString()
+      : null
 
-  if (!!childImageSharp) {
-    return <Img style={imageStyle} fluid={childImageSharp.fluid} alt={alt} />
-  }
+  const src =
+    (typeof image === 'string' && image) ||
+    (typeof childImageSharp === 'string' && childImageSharp) ||
+    (image && typeof image === 'object' && image.publicURL) ||
+    (image && typeof image === 'object' && image.url) ||
+    fallbackImage
 
-  if (!!image && typeof image === 'string')
-    return <img style={imageStyle} src={image} alt={alt} />
+  if (!src) return null
 
-  return null
+  return <img style={imageStyle} src={src} alt={alt} />
 }
 
 PreviewCompatibleImage.propTypes = {
